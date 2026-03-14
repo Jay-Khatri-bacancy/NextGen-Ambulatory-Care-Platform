@@ -1,36 +1,43 @@
 # Greenway Health Portal (Next.js + Supabase)
 
-Project path: `C:\Windows\System32\greenway-health-portal`
+Healthcare portal built with Next.js and Supabase for patient workflows, appointments, prescriptions, claims, referrals, and reporting.
 
-## Stack
+## Repository
+- GitHub: `https://github.com/Jay-Khatri-bacancy/NextGen-Ambulatory-Care-Platform`
+- Default branch: `main`
+
+## Tech Stack
 - Next.js 16 (App Router + TypeScript)
 - Tailwind CSS v4
 - Supabase (Auth + PostgreSQL)
-- Ready for Vercel deployment
+- Vercel-ready configuration
 
-## Phase coverage
-- Phase 1: auth, patients, appointments, dashboard
+## Features Covered
+- Phase 1: authentication, dashboard, patients, appointments
 - Phase 2: prescriptions, lab results, claims, referrals, inventory, documents, reports
-- Advanced blueprint command-center UI on home + portal + login
 
-## Run locally
+## Local Development
 ```powershell
-cd C:\Windows\System32\greenway-health-portal
+cd D:\laragon\www\greenway-health-portal
 nvm use 22.22.1
 npm install
 npm run dev
 ```
 
-Open: `http://localhost:3000`
+App URL: `http://localhost:3000`
 
-## Supabase setup
-1. Put values in `.env.local`:
+## Environment Variables
+1. Copy `.env.example` to `.env.local`.
+2. Set:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-2. Supabase Dashboard -> SQL Editor -> run full file [supabase/seed.sql](./supabase/seed.sql).
-3. Authentication -> Providers -> Email -> disable `Confirm email` for easier testing.
-4. Create account from `/auth/login` and sign in.
 
-## Important
-- After phase-2 changes, run `seed.sql` again so new tables/policies are created.
-- Existing data remains safe because seed uses `create table if not exists` + `on conflict do nothing`.
+## Supabase Setup
+1. Open Supabase Dashboard -> SQL Editor.
+2. Run [supabase/seed.sql](./supabase/seed.sql).
+3. For local testing, disable **Confirm email** under Authentication -> Providers -> Email.
+4. Create a user from `/auth/login` and sign in.
+
+## Notes
+- Re-run `seed.sql` after schema updates to ensure missing tables/policies are created.
+- Seed is idempotent via `create table if not exists` and `on conflict do nothing`.
